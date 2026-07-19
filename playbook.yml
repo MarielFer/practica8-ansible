@@ -1,0 +1,42 @@
+---
+- name: Practica 8 - Automatizacion con Ansible
+  hosts: servidores
+  become: yes
+  become_method: sudo
+
+  tasks:
+    - name: Actualizar paquetes APT
+      apt:
+        update_cache: yes
+        upgrade: dist
+
+    - name: Crear usuario itla
+      user:
+        name: itla
+        state: present
+        shell: /bin/bash
+
+    - name: Crear carpeta app
+      file:
+        path: /home/itla/app
+        state: directory
+        owner: itla
+        group: itla
+        mode: '0755'
+
+    - name: Crear archivo hola.txt dentro de app
+      copy:
+        content: "Hola desde Ansible\n"
+        dest: /home/itla/app/hola.txt
+        owner: itla
+        group: itla
+
+    - name: Instalar cowsay
+      apt:
+        name: cowsay
+        state: present
+
+    - name: Instalar htop
+      apt:
+        name: htop
+        state: present
